@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        html, body{
+            height: 100%;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #fff;
+        }
+        nav{
+            text-align: right;
+            margin-right: 20px;
+            padding: 10px;
+        }
+        body{
+            display: flex;
+            flex-direction: column;
+        }
+        body:hover{
+            cursor: default;
+        }
+        main{
+            flex:1;
+            text-align: center;
+        }
+        footer{
+            background: #f2f2f2;
+            text-align: center;
+            padding: 10px;
+        }
+        h1{
+            font-size: 50px;
+        }
+        a{
+            text-decoration: none;
+        }
+        a:hover{
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        #search-container {
+            position: relative;
+            margin-top: 30px;
+            display: inline-block;
+        }
+
+        #search-box {
+            width: 100%;
+            padding: 14px;
+            font-size: 18px;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            outline: none;
+        }
+
+        #suggestions {
+            position: absolute;
+            top: 52px;
+            left: 0;
+            width: 100%;
+            border: 1px solid #dfe1e5;
+            background: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            display: none;
+            z-index: 10;
+        }
+
+         #suggestions p {
+            margin: 0;
+            padding: 12px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #suggestions p:hover {
+            background-color: #f1f1f1;
+        }
+        button{
+            border-radius: 5px;
+            border: none;
+            padding: 7px;
+            margin: 5px;
+        }
+        button:hover{
+            border:1px solid black;
+            cursor: pointer;
+        }
+        .footer-top{
+            text-align: left; 
+            margin-left:20px
+        }
+        .footer-container{
+            display: flex; 
+            flex-wrap: wrap; 
+            padding: 5px;
+        }
+        .footer-container div{
+            margin: 10px;
+        }
+        .footer-left{
+            flex: 1;
+            text-wrap: nowrap;
+        }
+        .footer-right{
+            flex: 1;
+            text-wrap: nowrap;
+        } 
+        .footer-anchor-margin{
+            margin: 10px;
+        }   
+        .footer-center{
+            flex: 1;
+        }     
+    </style>
+</head>
+<body>
+    <nav>
+        <a>Gmail</a>
+        <a>Images</a>
+    </nav>
+    <main>
+        <h1>Google</h1>
+        <div id="search-container">
+            <input id="search-box" type="text"/>
+            <div id="suggestions"></div>
+        </div>
+        <div>
+            <button type="submit">Google Search</button>
+            <button type="button">I'm Feeling Lucky</button>
+        </div>
+
+        <div>
+            Google offered in:
+            <a href="#">Hausa</a>
+            <a href="#">Igbo</a>
+            <a href="#">Ede Yoruba</a>
+            <a href="#">Nigerian Pidgin</a>
+        </div>
+    </main>
+    <footer>
+    <p class="footer-top">Nigeria</p>
+    <hr>
+    <div class="footer-container">
+        <div class="footer-left">
+            <a class="footer-anchor-margin" href="https://about.google/?utm_source=google-NG&utm_medium=referral&utm_campaign=hp-footer&fg=1">About</a>
+            <a class="footer-anchor-margin" href="https://business.google.com/en-all/google-ads/?subid=ww-ww-et-g-awa-a-g_hpafoot1_1!o2&utm_source=google.com&utm_medium=referral&utm_campaign=google_hpafooter&fg=1">Advertising</a>
+            <a class="footer-anchor-margin" href="https://business.google.com/en-all/business-profile/?subid=ww-ww-et-g-awa-a-g_hpbfoot1_1!o2&utm_source=google.com&utm_medium=referral&utm_campaign=google_hpbfooter&fg=1">Business</a>
+            <a class="footer-anchor-margin" href="https://www.google.com/search/howsearchworks/?fg=1">How Search Works</a>
+        </div>
+        <div>
+            <a href="https://ai.google/societal-impact/?utm_source=googlehpfooter&utm_medium=housepromos&utm_campaign=bottom-footer">Applying AI towards science and the environment</a>
+        </div>
+        <div class="footer-right">
+            <a class="footer-anchor-margin" href="https://policies.google.com/privacy?hl=en-NG&fg=1">Privacy</a>
+            <a class="footer-anchor-margin" href="https://policies.google.com/terms?hl=en-NG&fg=1">Terms</a>
+            <a class="footer-anchor-margin" href="#">Settings</a>
+        </div>
+    </div>
+</footer>
+<script>
+  const box = document.getElementById("search-box");
+  const container = document.getElementById("suggestions");
+
+  box.onclick = () => {
+    container.innerHTML = "";
+    const items = ["Google Maps", "Google Translate", "Google News", "Google Drive"];
+    items.forEach(text => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      p.onclick = () => {
+        box.value = text;
+        container.style.display = "none";
+      };
+      container.appendChild(p);
+    });
+    container.style.display = "block";
+  };
+
+  document.getElementById("search-container").addEventListener("mouseleave", () => {
+    container.style.display = "none";
+  });
+</script>
+</body>
+</html>
